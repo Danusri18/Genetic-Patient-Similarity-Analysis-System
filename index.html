@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genetic Patient Similarity Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="hero">
+ <div class="brand">🧬 Genetic Patient Similarity Analysis</div>
+ <h1>Patient Similarity Dashboard</h1>
+ <p>Explore genetic and clinical patterns using Ward's Hierarchical Clustering.</p>
+ <span class="notice">Research and education only · Not a diagnostic tool</span>
+</header>
+<main>
+<section class="panel">
+ <h2>1. Upload dataset</h2>
+ <p>Upload the CSV downloaded from Kaggle.</p>
+ <div class="uploadrow"><input type="file" id="csvFile" accept=".csv"><button onclick="uploadDataset()">Upload CSV</button></div>
+ <div id="uploadStatus" class="status"></div>
+ <div id="preview"></div>
+</section>
+<section class="panel">
+ <h2>2. Preprocessing and feature selection</h2>
+ <p>Select the genetic and clinical variables used to calculate similarity. Avoid patient identifiers and diagnosis/target labels.</p>
+ <div id="featureArea" class="feature-grid"><span class="muted">Upload a dataset to load available columns.</span></div>
+ <div class="controls">
+  <label>Maximum records for clustering <input id="maxRows" type="number" min="100" max="2000" value="1000"></label>
+  <button class="secondary" onclick="preprocessData()">Run preprocessing</button>
+ </div>
+ <div id="preprocessStatus" class="status"></div>
+</section>
+<section class="panel">
+ <h2>3. Dendrogram</h2>
+ <p>Ward's method merges groups to minimize the increase in within-cluster variance.</p>
+ <button class="secondary" onclick="generateDendrogram()">Generate dendrogram</button>
+ <div id="dendroStatus" class="status"></div>
+ <img id="dendrogramImage" class="dendrogram" alt="Ward dendrogram will appear here">
+</section>
+<section class="panel">
+ <h2>4. Generate patient groups</h2>
+ <div class="controls">
+  <label>Number of groups
+   <select id="clusterCount"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+  </label>
+  <label>Algorithm
+   <select id="algorithm"><option value="ward">Ward Hierarchical</option><option value="kmeans">K-Means</option></select>
+  </label>
+  <button onclick="generateGroups()">Generate Groups</button>
+ </div>
+ <div id="clusterStatus" class="status"></div>
+ <div id="metrics" class="metric-grid"></div>
+ <h3>Group information</h3><div id="groupInfo"></div>
+ <h3>Group profiles (numeric feature averages)</h3><div id="profiles"></div>
+ <h3>Patient assignments</h3><div id="patientTable" class="table-wrap"></div>
+ <button id="downloadBtn" class="secondary hidden" onclick="downloadResults()">Download grouped CSV</button>
+</section>
+<section class="panel">
+ <h2>5. Explore different cluster counts</h2>
+ <p>Compare evaluation metrics for multiple values of k using both algorithms.</p>
+ <div class="controls"><label>Maximum group count <select id="maxK"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
+ <button class="secondary" onclick="exploreCounts()">Explore cluster counts</button></div>
+ <div id="exploreStatus" class="status"></div><div id="exploreTable" class="table-wrap"></div>
+</section>
+<section class="panel">
+ <h2>6. K-Means vs Hierarchical comparison</h2>
+ <button class="secondary" onclick="compareAlgorithms()">Compare algorithms</button>
+ <div id="compareStatus" class="status"></div><div id="compareTable" class="table-wrap"></div>
+ <p class="explain">Ward creates a nested hierarchy by merging clusters to minimize the increase in within-cluster variance. K-Means assigns records to centroids and iteratively updates those centroids. Different objectives, initialization, cluster shapes, sizes and outliers can produce different group assignments.</p>
+</section>
+</main>
+<footer>Genetic Patient Similarity Analysis System · Flask API + HTML/CSS/JavaScript</footer>
+<script src="/static/app.js"></script>
+</body></html>
