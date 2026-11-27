@@ -25,4 +25,4 @@ Open http://127.0.0.1:5000
 - POST `/api/explore` JSON `{ "features": [...], "max_k": 8, "max_rows": 1000 }`
 - POST `/api/compare` JSON `{ "features": [...], "n_clusters": 3, "max_rows": 1000 }`
 
-Ward linkage is memory-intensive (O(n^2)); the API samples at most 2,000 rows, default 1,000. Metrics are exploratory and should not be treated as clinical validation. Exclude direct identifiers and diagnosis/target labels from clustering features. For real patient data, use approved secure infrastructure rather than a public tunnel.
+
